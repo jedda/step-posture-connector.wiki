@@ -58,6 +58,7 @@ There are many ways to deploy `step-posture-connector`, but this guide will show
 
 ## Using enriched data in your `step-ca` X.509 templates
 
+You can use templates to enrich certificates with the data returned from ``
 
 
 
