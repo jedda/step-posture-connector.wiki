@@ -8,15 +8,15 @@ The following steps will walk you through creating a Smallstep ACME provisioner 
 
 1. Add a new ACME provisioner for Apple format device attestation:
 
-`step ca provisioner add attestation --type ACME --challenge device-attest-01`
+    `step ca provisioner add attestation --type ACME --challenge device-attest-01`
 
 2. Optionally, follow [https://smallstep.com/docs/step-ca/certificate-authority-server-production/](Smallstep's advice here) to randomise the provisioner name and echo out your directory URI:
 
-`PROVISIONER_NAME=$(< /dev/urandom  LC_ALL=C tr -dc A-Za-z0-9 | head -c80)`
+    `PROVISIONER_NAME=$(< /dev/urandom  LC_ALL=C tr -dc A-Za-z0-9 | head -c80)`
 
-`step ca provisioner update attestation --name $PROVISIONER_NAME`
+    `step ca provisioner update attestation --name $PROVISIONER_NAME`
 
-`echo /acme/$PROVISIONER_NAME/directory`
+    `echo /acme/$PROVISIONER_NAME/directory`
 
 You now have a provisioner that can issue ACME certificates to your Apple devices with a suitable ACME Certificate Payload.
 
@@ -28,7 +28,7 @@ The following steps will [https://smallstep.com/docs/step-ca/webhooks/](add a we
 
 2. Add a webhook to your ACME provisioner pointing at step-posture-connector:
 
-`step ca provisioner webhook add [provisioner_name] step-posture-connector --url https://[host or ip]:9443/webhook/device-attest`
+    `step ca provisioner webhook add [provisioner_name] step-posture-connector --url https://[host or ip]:9443/webhook/device-attest`
 
 Make sure to take note of the Webhook ID and Webhook Secret generated and printed by `step-ca`. You'll need to provide them in your `step-posture-connector` configuration. If you've changed the port
 
@@ -38,7 +38,7 @@ These steps will assist you in generating a server certificate and key to be use
 
 1. Generate a certificate key and certificate for whatever hostname you are using for `step-posture-connector` (if you are running it on the same host as your `step-ca` instance this will be `localhost`):
 
-`step ca certificate localhost server.pem server.key`
+    `step ca certificate localhost server.pem server.key`
 
 Note that by default, `step-ca` issues certificates with a 24 hour expiry. If you are planning to automate new certificate issuance this might be fine, but many people will want a longer expiry. There are details on the `step-ca` website to [https://smallstep.com/docs/step-ca/certificate-authority-server-production/#replace-your-default-provisioner](lengthening your expiry times).
 
@@ -46,7 +46,7 @@ Note that by default, `step-ca` issues certificates with a 24 hour expiry. If yo
 
 2. Optionally if you want to enable mutual TLS between `step-ca` and `step-posture-connector`, you'll also need to copy your CA across to a location accessible by `step-posture-connector`:
 
-`cp [stepca directory]/intermediate_ca.crt [location accessible by step-posture-connector]/ca.pem`
+    `cp [stepca directory]/intermediate_ca.crt [location accessible by step-posture-connector]/ca.pem`
 
 ## Deploying `step-posture-connector` using Docker Compose
 
