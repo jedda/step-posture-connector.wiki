@@ -57,4 +57,11 @@ There are many ways to deploy `step-posture-connector`, but this guide will show
 2. Modify the supplied docker-compose.yml file for your needs. This would include ensuring there is connectivity between your `step-ca` and `step-posture-connector` instances, and setting up your environment variables.
 
 
+## Requesting ACME & MDA from your devices through MDM
+
+You can use the following profile example to assist in instructing devices to perform MDA and request an ACME certificate:
+
+https://gist.github.com/jedda/1f5c631f39b500fe2a769a228ef22572
+
+At the present time, many MDMs (including Jamf Pro) do not have built in GUI support for the com.apple.security.acme so you'll likely need to edit the Plist locally and upload it to your MDM.
 
