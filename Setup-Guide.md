@@ -10,7 +10,7 @@ The following steps will walk you through creating a Smallstep ACME provisioner 
 
     `step ca provisioner add attestation --type ACME --challenge device-attest-01`
 
-2. Optionally, follow [https://smallstep.com/docs/step-ca/certificate-authority-server-production/](Smallstep's advice here) to randomise the provisioner name and echo out your directory URI:
+2. Optionally (but recommended), follow [Smallstep's advice here](https://smallstep.com/docs/step-ca/certificate-authority-server-production/) to randomise the provisioner name and echo out your directory URI:
 
     `PROVISIONER_NAME=$(< /dev/urandom  LC_ALL=C tr -dc A-Za-z0-9 | head -c80)`
 
