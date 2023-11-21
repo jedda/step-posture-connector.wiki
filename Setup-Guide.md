@@ -26,11 +26,11 @@ The following steps will [https://smallstep.com/docs/step-ca/webhooks/](add a we
 
 1. If you haven't already, follow the Smallstep guide to [https://smallstep.com/docs/step-ca/provisioners/#remote-provisioner-management](Enable Remote Provisioner Management) for your CA.
 
-2. 
+2. Add a webhook to your ACME provisioner pointing at step-posture-connector:
 
-`step ca provisioner webhook add [provisioner_name] step-posture-connector --url https://[host or ip]:9443/`
+`step ca provisioner webhook add [provisioner_name] step-posture-connector --url https://[host or ip]:9443/webhook/device-attest`
 
-Make sure to take note of the Webhook ID and Webhook Secret generated and printed by `step-ca`. You'll need to provide them in your `step-posture-connector` configuration.
+Make sure to take note of the Webhook ID and Webhook Secret generated and printed by `step-ca`. You'll need to provide them in your `step-posture-connector` configuration. If you've changed the port
 
 ## Generating a server certificate to use with `step-posture-connector`
 
