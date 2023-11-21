@@ -48,3 +48,13 @@ Note that by default, `step-ca` issues certificates with a 24 hour expiry. If yo
 
 `cp [stepca directory]/intermediate_ca.crt [location accessible by step-posture-connector]/ca.pem`
 
+## Deploying `step-posture-connector` using Docker Compose
+
+There are many ways to deploy `step-posture-connector`, but this guide will show you how to deploy it using Docker Compose.
+
+1. Ensure sure you have installed Docker and Docker Compose using the appropriate steps[https://docs.docker.com/compose/install/] for your OS.
+
+2. Modify the supplied docker-compose.yml file for your needs. This would include ensuring there is connectivity between your `step-ca` and `step-posture-connector` instances, and setting up your environment variables.
+
+
+
