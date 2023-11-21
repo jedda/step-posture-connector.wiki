@@ -56,6 +56,10 @@ There are many ways to deploy `step-posture-connector`, but this guide will show
 
 2. Modify the supplied docker-compose.yml file for your needs. This would include ensuring there is connectivity between your `step-ca` and `step-posture-connector` instances, and setting up your environment variables.
 
+## Using enriched data in your `step-ca` X.509 templates
+
+
+
 
 ## Requesting ACME & MDA from your devices through MDM
 
