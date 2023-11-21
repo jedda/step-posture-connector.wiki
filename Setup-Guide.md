@@ -1,6 +1,6 @@
 This article will walk you through some simple steps to get up and running with `step-posture-connector` and `step-ca`.
 
-We'll assume you have a working online CA already setup with `step-ca` and will start with creation of ACME provisioners and adding webhooks. If you haven't already setup your `step-ca`, they have a great [https://smallstep.com/docs/step-ca/getting-started/#run-your-certificate-authority](Getting Started article here).
+We'll assume you have a working online CA already setup with `step-ca` and will start with creation of ACME provisioners and adding webhooks. If you haven't already setup your `step-ca`, they have a great [Getting Started article available here](https://smallstep.com/docs/step-ca/getting-started/#run-your-certificate-authority).
 
 ## Setting up a compatible ACME provisioner in `step-ca`
 
@@ -22,15 +22,15 @@ You now have a provisioner that can issue ACME certificates to your Apple device
 
 ## Adding webhooks to your `step-ca` ACME provisioner
 
-The following steps will [https://smallstep.com/docs/step-ca/webhooks/](add a webhook) pointing at `step-posture-connector`.  You'll need to sub in your provisioner name (which you may have randomised with the commands above) as well as the IP or hostname pointing to your instance of `step-posture-connector`:
+The following steps will help you [add a webhook](https://smallstep.com/docs/step-ca/webhooks/) pointing at `step-posture-connector`.  You'll need to sub in your provisioner name (which you may have randomised with the commands above) as well as the IP or hostname pointing to your instance of `step-posture-connector`:
 
-1. If you haven't already, follow the Smallstep guide to [https://smallstep.com/docs/step-ca/provisioners/#remote-provisioner-management](Enable Remote Provisioner Management) for your CA.
+1. If you haven't already, follow the Smallstep guide to [Enable Remote Provisioner Management](https://smallstep.com/docs/step-ca/provisioners/#remote-provisioner-management) for your CA.
 
 2. Add a webhook to your ACME provisioner pointing at step-posture-connector:
 
     `step ca provisioner webhook add [provisioner_name] step-posture-connector --url https://[host or ip]:9443/webhook/device-attest`
 
-Make sure to take note of the Webhook ID and Webhook Secret generated and printed by `step-ca`. You'll need to provide them in your `step-posture-connector` configuration. If you've changed the port
+Make sure to take note of the Webhook ID and Webhook Secret generated and printed by `step-ca`. You'll need to provide them in your `step-posture-connector` configuration. Obviously if you've changed the port `step-posture-connector` runs on you'll need to reflect this in your webhook.
 
 ## Generating a server certificate to use with `step-posture-connector`
 
@@ -40,7 +40,7 @@ These steps will assist you in generating a server certificate and key to be use
 
     `step ca certificate localhost server.pem server.key`
 
-Note that by default, `step-ca` issues certificates with a 24 hour expiry. If you are planning to automate new certificate issuance this might be fine, but many people will want a longer expiry. There are details on the `step-ca` website to [https://smallstep.com/docs/step-ca/certificate-authority-server-production/#replace-your-default-provisioner](lengthening your expiry times).
+Note that by default, `step-ca` issues certificates with a 24 hour expiry. If you are planning to automate new certificate issuance this might be fine, but many people will want a longer expiry. There are details on the `step-ca` website to [lengthening your expiry times](https://smallstep.com/docs/step-ca/certificate-authority-server-production/#replace-your-default-provisioner).
 
 2. Copy `server.pem` and `server.key` to a location accessible by `step-posture-connector`.
 
@@ -58,8 +58,8 @@ There are many ways to deploy `step-posture-connector`, but this guide will show
 
 ## Using enriched data in your `step-ca` X.509 templates
 
-You can use templates to enrich certificates with the data returned from ``
-
+You can use templates to enrich certificates with the data returned from `step-posture-connector`. For more information see the
+[`step-ca` template documentation](https://smallstep.com/docs/step-ca/templates/#asn1-values).
 
 
 ## Requesting ACME & MDA from your devices through MDM
